@@ -1,9 +1,12 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Hero : MonoBehaviour
 {
 
     static public Hero S { get; private set; }  // Singleton property    // a
+
+    private InputSystem_Actions controls;
 
     [Header("Inscribed")]
     // These fields control the movement of the ship
@@ -15,6 +18,8 @@ public class Hero : MonoBehaviour
     [Range(0, 4)]
     public float shieldLevel = 1;                                       // b
 
+    private Vector2 motion = Vector2.zero;
+
     private void Awake()
     {
         if (S == null)
@@ -24,17 +29,31 @@ public class Hero : MonoBehaviour
         {
             Debug.LogError("Hero.Awake() - Attempted to assign second Hero.S!");
         }
-
+        
+        controls = new InputSystem_Actions();
     }
 
+    private void OnEnable()
+    {
+        controls.Enable();
+    }
 
+    private void OnDisable()
+    {
+        controls.Disable();
+    }
 
     // Update is called once per frame
     void Update()
     {
+        Vector2 move = controls.Player.Move.ReadValue<Vector2>();
+        Debug.Log(move);
+
+        motion = Vector2.MoveTowards(motion, move, 5f * Time.deltaTime);
+
         // Pull in information from the Input class
-        float hAxis = Input.GetAxis("Horizontal");                      // d
-        float vAxis = Input.GetAxis("Vertical");                        // d
+        float hAxis = motion.x;                      // d
+        float vAxis = motion.y;                        // d
 
         // Change transform.position based on the axes
         Vector3 pos = transform.position;
