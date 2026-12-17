@@ -15,7 +15,7 @@ public class Hero : MonoBehaviour
     public float pitchMult = 30;
 
     [Header("Dynamic")]
-    [Range(0, 4)]
+    [Range(0, 5)]
     public float shieldLevel = 1;                                       // b
 
     private Vector2 motion = Vector2.zero;
